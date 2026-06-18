@@ -1,0 +1,11 @@
+^.*\.Rproj$
+^\.Rproj\.user$
+^README\.Rmd$
+^data-raw$
+^cran-comments\.md$
+^\.github$
+^\.gitignore$
+^\.claude$
+^\.cursor$
+^\.idea$
+^\.vscode$

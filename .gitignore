@@ -1,0 +1,18 @@
+# R build artefacts
+.Rproj.user
+.Rhistory
+.RData
+.Ruserdata
+*.tar.gz
+*.tgz
+*.Rcheck/
+
+# Hidden agent / IDE directories
+.claude
+.cursor
+.idea
+.vscode
+.DS_Store
+
+# Vignette build output
+vignettes/*.html

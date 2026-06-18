@@ -1,0 +1,113 @@
+---
+title: "NAMH methodology overview"
+author: "Avishek Bhandari, Hitesh Kumar Sahu"
+date: "`r Sys.Date()`"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{NAMH methodology overview}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", fig.width = 7, fig.height = 4.2)
+```
+
+## What the Network Adaptive Market Hypothesis says
+
+The NAMH characterises market efficiency as a network-dependent quantity:
+
+$$ E_i(t) \;=\; \varphi(H_i(t)) \;+\; \sum_{j \neq i} \mathrm{HWTE}_{j \to i}(t)\, E_j(t) \;+\; g(Q(t)) $$
+
+In vector form,
+
+$$ \mathbf{E}(t) \;=\; \boldsymbol{\varphi}(\mathbf{H}(t)) \;+\; A(t)\,\mathbf{E}(t) \;+\; g(Q(t))\,\mathbf{1} $$
+
+so the fixed point is
+
+$$ \mathbf{E}^*(t) \;=\; (I - A(t))^{-1}\bigl[\boldsymbol{\varphi}(\mathbf{H}(t)) + g(Q(t))\,\mathbf{1}\bigr] $$
+
+provided the spectral radius $\rho(A(t)) < 1$ -- a condition the
+`solve_namh()` function enforces by rescaling whenever necessary.
+
+The local efficiency function is $\varphi(H) = 1 - 2|H - 0.5|$ (the
+linear-symmetric kernel; `phi_kernel()` also offers a quadratic and a
+Gaussian alternative for sensitivity analysis), and the HWTE weight is
+
+$$ \omega_{ji}(t) \;=\; \exp(-|H_j(t) - 0.5|)\,\exp(-\lambda\,|H_j(t) - H_i(t)|) $$
+
+with $\mathrm{HWTE}_{j \to i}(t) = \omega_{ji}(t)\,\mathrm{TE}_{j \to i}(t)$.
+
+The package provides a complete end-to-end pipeline that constructs each
+ingredient with the best-available estimator the literature offers.
+
+## Pipeline overview
+
+```{r overview, eval = FALSE}
+library(namh)
+data(namh_g20)
+
+res <- run_namh_pipeline(
+  returns       = namh_g20,
+  window        = 252,    # one trading year
+  step          = 252,
+  lambda        = 5,
+  k_nn          = 4,
+  n_surrogates  = 200,
+  fdr_alpha     = 0.05,
+  n_cores       = 4
+)
+```
+
+Under the hood, each rolling window runs:
+
+1. `dfa_hurst_window()` -- DFA Hurst exponent (Peng et al., 1994).
+2. `cao_embedding()` -- Cao (1997) false-nearest-neighbour embedding selection.
+3. `te_matrix()` -- KSG / Frenzel-Pompe pairwise transfer entropy.
+4. `correct_te_matrix()` -- IAAFT surrogates + Marschinski-Kantz effective TE
+   + surrogate p-values.
+5. `fdr_adjacency()` -- Benjamini-Hochberg FDR edge gating at $\alpha = 0.05$.
+6. `hwte_matrix()` -- Hurst-weighted TE adjacency.
+7. `solve_namh()` -- fixed-point solve with explicit spectral safety.
+8. `leiden_resolution_sweep()` -- Leiden community detection with
+   $\gamma$-robustness.
+9. `all_centralities()` -- canonical Katz, eigenvector (dominant SCC only),
+   PageRank, and weighted-directed betweenness.
+
+## A 5-asset toy example
+
+This block runs without external data so the vignette is self-contained.
+
+```{r toy}
+suppressPackageStartupMessages({ library(namh); library(xts) })
+set.seed(7)
+T_obs <- 400; N <- 5
+eps <- matrix(rnorm(T_obs * N, sd = 0.01), T_obs, N)
+eps[, 2] <- 0.3 * c(0, eps[-T_obs, 1]) + eps[, 2]   # 1 -> 2 lag-1
+eps[, 4] <- 0.25 * c(0, eps[-T_obs, 3]) + eps[, 4]  # 3 -> 4 lag-1
+colnames(eps) <- c("USA", "Brazil", "Japan", "Korea", "Gold")
+R_xts <- xts(eps, order.by = seq(as.Date("2020-01-01"), by = "day",
+                                 length.out = T_obs))
+
+H <- vapply(seq_len(N), function(j)
+  dfa_hurst_window(R_xts[, j], order = 1)["H"], numeric(1))
+names(H) <- colnames(R_xts)
+print(round(H, 3))
+```
+
+```{r toy-te, eval = FALSE}
+# Pairwise KSG TE on a single window (skipped on CRAN for runtime budget).
+TE <- te_matrix(R_xts, lx = 1, ly = 1, k_nn = 4, n_cores = 1L)
+```
+
+## References
+
+* Peng, C.-K. et al. (1994). \emph{Phys. Rev. E} 49, 1685-1689.
+* Schreiber, T. (2000). \emph{Phys. Rev. Lett.} 85(2), 461-464.
+* Kraskov, A., Stoegbauer, H., & Grassberger, P. (2004). \emph{Phys. Rev. E} 69, 066138.
+* Schreiber, T. & Schmitz, A. (2000). \emph{Physica D} 142(3-4), 346-382.
+* Marschinski, R., & Kantz, H. (2002). \emph{Eur. Phys. J. B} 30(2), 275-281.
+* Benjamini, Y., & Hochberg, Y. (1995). \emph{J. R. Stat. Soc. B} 57(1), 289-300.
+* Traag, V. A., Waltman, L., & van Eck, N. J. (2019). \emph{Sci. Rep.} 9, 5233.
+* Lo, A. W. (2004). \emph{J. Portfolio Management} 30(5), 15-29.
+* Fortunato, S., & Barthelemy, M. (2007). \emph{PNAS} 104(1), 36-41.

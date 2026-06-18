@@ -1,0 +1,65 @@
+Package: namh
+Type: Package
+Title: Network Adaptive Market Hypothesis: Detection, Attribution, and
+    Network-Mediated Efficiency
+Version: 0.1.0
+Date: 2026-05-13
+Authors@R: c(
+    person(given = "Avishek", family = "Bhandari", role = c("aut","cre"),
+           email = "avishekb@iitbbs.ac.in",
+           comment = "Indian Institute of Technology Bhubaneswar"),
+    person(given = "Hitesh Kumar", family = "Sahu", role = "aut",
+           email = "a23hs09012@iitbbs.ac.in",
+           comment = "Indian Institute of Technology Bhubaneswar"))
+Description: Estimation toolkit for the Network Adaptive Market Hypothesis
+    (NAMH), a network-mediated extension of the Adaptive Market Hypothesis
+    (Lo, 2004) <doi:10.3905/jpm.2004.442611>. NAMH parametrises market
+    efficiency as a network-dependent quantity that evolves with the
+    structure of cross-market information flows. The package provides a
+    consistent empirical pipeline that combines Detrended Fluctuation
+    Analysis for the Hurst exponent (Peng et al., 1994)
+    <doi:10.1103/PhysRevE.49.1685>, the Kraskov-Stoegbauer-Grassberger
+    nearest-neighbour estimator of transfer entropy (Kraskov et al., 2004)
+    <doi:10.1103/PhysRevE.69.066138>, iterative-amplitude-adjusted Fourier
+    transform surrogates for finite-sample bias correction
+    (Schreiber and Schmitz, 2000) <doi:10.1016/S0167-2789(00)00043-9>,
+    Benjamini-Hochberg false-discovery-rate edge gating, the
+    Hurst-weighted transfer-entropy adjacency, the Leiden algorithm for
+    community detection (Traag, Waltman and van Eck, 2019)
+    <doi:10.1038/s41598-019-41695-z>, and canonical-form centrality
+    measures including Katz (1953) <doi:10.1007/BF02289026>. The NAMH
+    fixed-point equation is solved with explicit spectral-radius safety so
+    that the Neumann-series interpretation is always well-posed.
+License: GPL-3
+Encoding: UTF-8
+LazyData: true
+Depends:
+    R (>= 4.1.0)
+Imports:
+    xts,
+    zoo,
+    quantreg,
+    igraph,
+    parallel,
+    RANN,
+    Matrix,
+    tseries,
+    fracdiff,
+    stats,
+    utils
+Suggests:
+    leidenAlg,
+    mclust,
+    quantmod,
+    yaml,
+    data.table,
+    readxl,
+    ggplot2,
+    knitr,
+    rmarkdown,
+    testthat (>= 3.0.0)
+VignetteBuilder: knitr
+RoxygenNote: 7.3.3
+URL: https://github.com/avishekb9/namh
+BugReports: https://github.com/avishekb9/namh/issues
+Config/testthat/edition: 3

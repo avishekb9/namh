@@ -1,0 +1,85 @@
+# Hand-generated; regenerate with roxygen2::roxygenise() once roxygen docs
+# are added.
+
+# Utilities
+export(zscore)
+export(build_lag)
+export(period_subset)
+export(load_namh_returns)
+
+# Hurst exponent
+export(dfa_hurst_window)
+export(rolling_hurst)
+export(hurst_block_bootstrap)
+export(gph_hurst)
+export(estimate_hurst_panel)
+
+# Transfer entropy (KSG)
+export(cao_embedding)
+export(ksg_cond_mi)
+export(te_ksg)
+export(te_pair)
+export(te_matrix)
+export(select_embedding_panel)
+
+# Surrogates and bias correction
+export(iaaft_surrogate)
+export(surrogate_te_distribution)
+export(effective_te)
+export(surrogate_pvalue)
+export(correct_te_matrix)
+
+# FDR edge gating
+export(bh_qvalues)
+export(fdr_adjacency)
+export(gate_adjacency)
+export(fdr_summary)
+
+# HWTE construction
+export(omega_matrix)
+export(hwte_matrix)
+export(mask_hwte)
+export(hwte_sensitivity_sweep)
+
+# Network solve
+export(phi_kernel)
+export(row_normalise)
+export(spectral_radius)
+export(rescale_for_neumann)
+export(solve_namh)
+export(neumann_iterate)
+
+# Community detection
+export(build_graph_from_hwte)
+export(modularity_directed)
+export(leiden_consensus)
+export(leiden_resolution_sweep)
+
+# Centrality
+export(katz_centrality)
+export(eigenvector_dominant_scc)
+export(pagerank_centrality)
+export(betweenness_centrality)
+export(all_centralities)
+export(weighted_strength)
+
+# End-to-end pipeline
+export(run_namh_pipeline)
+
+# Imports (importFrom)
+importFrom(stats, lm, lm.fit, coef, residuals, quantile, sd, var, cov, median,
+           predict, pchisq, pf, prcomp, complete.cases, na.omit, setNames,
+           fft, p.adjust, dist, embed, poly)
+importFrom(utils, head, tail, data)
+importFrom(xts, xts)
+importFrom(zoo, index, na.locf, rollapply, coredata)
+importFrom(quantreg, rq)
+importFrom(igraph, graph_from_adjacency_matrix, ecount, vcount, degree,
+           betweenness, eigen_centrality, page_rank, as_undirected,
+           cluster_walktrap, membership, V, E, strength, components,
+           induced_subgraph, modularity)
+importFrom(parallel, mclapply, detectCores)
+importFrom(Matrix, Matrix)
+importFrom(RANN, nn2)
+importFrom(tseries, adf.test, kpss.test)
+importFrom(fracdiff, fdGPH)

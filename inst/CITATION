@@ -1,0 +1,37 @@
+citHeader("To cite the namh package in publications use:")
+
+bibentry(
+  bibtype  = "Manual",
+  title    = "namh: Network Adaptive Market Hypothesis: Detection, Attribution, and Network-Mediated Efficiency",
+  author   = c(
+    person(given = "Avishek", family = "Bhandari"),
+    person(given = "Hitesh Kumar", family = "Sahu")
+  ),
+  year     = "2026",
+  note     = "R package version 0.1.0",
+  url      = "https://github.com/avishekb9/namh",
+  textVersion = paste(
+    "Bhandari, A., & Sahu, H. K. (2026).",
+    "namh: Network Adaptive Market Hypothesis: Detection, Attribution,",
+    "and Network-Mediated Efficiency.",
+    "R package version 0.1.0.",
+    "URL: https://github.com/avishekb9/namh"
+  )
+)
+
+bibentry(
+  bibtype  = "Unpublished",
+  title    = "The Network Adaptive Market Hypothesis: Detection, Attribution, and Network-Mediated Efficiency",
+  author   = c(
+    person(given = "Avishek", family = "Bhandari"),
+    person(given = "Hitesh Kumar", family = "Sahu")
+  ),
+  year     = "2026",
+  note     = "Working paper, Indian Institute of Technology Bhubaneswar",
+  textVersion = paste(
+    "Bhandari, A., & Sahu, H. K. (2026).",
+    "The Network Adaptive Market Hypothesis: Detection, Attribution,",
+    "and Network-Mediated Efficiency.",
+    "Working paper, Indian Institute of Technology Bhubaneswar."
+  )
+)
